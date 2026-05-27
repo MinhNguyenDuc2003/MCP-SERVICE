@@ -1,0 +1,60 @@
+# ==================== Maven ====================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+*.jar
+*.war
+*.ear
+*.class
+
+# ==================== Frontend ====================
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# ==================== Environment / Secrets ====================
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+
+# ==================== IntelliJ IDEA ====================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ==================== VS Code ====================
+.vscode/
+*.code-workspace
+
+# ==================== Spring Boot ====================
+HELP.md
+spring-shell.log
+logs/
+*.log
+*.log.*
+
+# ==================== Docker ====================
+docker-compose.override.yml
+
+# ==================== OS ====================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==================== Misc ====================
+*.tmp
+*.swp
+*.bak

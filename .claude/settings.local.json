@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Head -50)",
+      "PowerShell(Get-ChildItem \"c:\\\\Projects\\\\mcp-project\\\\admin\" -Recurse | ForEach-Object { $_.FullName } | Select-Object -First 100)",
+      "PowerShell(Get-ChildItem \"c:\\\\Projects\\\\mcp-project\\\\core\" -Recurse | ForEach-Object { $_.FullName } | Select-Object -First 100)",
+      "PowerShell(Get-ChildItem \"C:\\\\Projects\\\\mcp-project\\\\mcp-server\" -Recurse | ForEach-Object { $_.FullName } | Select-Object -First 100)",
+      "Bash(mkdir -p \"C:\\\\Projects\\\\mcp-project\\\\mcp-server-java\\\\src\\\\main\\\\java\\\\com\\\\minh\\\\mcpserver\\\\config\")",
+      "Bash(mkdir -p \"C:\\\\Projects\\\\mcp-project\\\\mcp-server-java\\\\src\\\\main\\\\java\\\\com\\\\minh\\\\mcpserver\\\\service\")",
+      "Bash(mkdir -p \"C:\\\\Projects\\\\mcp-project\\\\mcp-server-java\\\\src\\\\main\\\\java\\\\com\\\\minh\\\\mcpserver\\\\viewmodel\")",
+      "Bash(mkdir -p \"C:\\\\Projects\\\\mcp-project\\\\mcp-server-java\\\\src\\\\main\\\\java\\\\com\\\\minh\\\\mcpserver\\\\exception\\\\handler\")",
+      "Bash(mkdir -p \"C:\\\\Projects\\\\mcp-project\\\\mcp-server-java\\\\src\\\\main\\\\java\\\\com\\\\minh\\\\mcpserver\\\\constants\")",
+      "PowerShell(Get-ChildItem -Path \"c:\\\\Projects\\\\mcp-project\" -Force | Select-Object Name, @{Name=\"Type\";Expression={if\\($_.PSIsContainer\\){\"Directory\"}else{\"File\"}}} | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem -Path \"c:\\\\Projects\\\\mcp-project\\\\advisor\" -Recurse | Select-Object Name, @{Name=\"Type\";Expression={if\\($_.PSIsContainer\\){\"Directory\"}else{\"File\"}}} | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem -Path \"c:\\\\Projects\\\\mcp-project\\\\admin\" -Recurse | Where-Object { $_.PSIsContainer } | Select-Object FullName)",
+      "PowerShell(Get-ChildItem -Path \"c:\\\\Projects\\\\mcp-project\" -Directory | ForEach-Object { @{Folder = $_.Name; ItemCount = \\(Get-ChildItem $_.FullName -Recurse | Measure-Object\\).Count} } | Format-Table -AutoSize)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Projects\\\\mcp-project\" -Recurse -Directory)",
+      "Bash(Select-Object FullName)",
+      "Bash(dir \"C:\\\\Projects\\\\mcp-project\")",
+      "Bash(Get-ChildItem -Path \"c:\\\\Projects\\\\mcp-project\" -Directory)",
+      "Bash(Select-Object Name)",
+      "Bash(find \"C:/Users/Admin/.m2/repository/org/springframework/ai/spring-ai-core\" -name \"Usage.class\" 2>/dev/null | head -5)",
+      "Read(//c/Users/Admin/.m2/repository/org/springframework/ai/**)",
+      "Bash(find \"C:/Users/Admin/.m2\" -name \"spring-ai-core*.jar\" 2>/dev/null | head -5)",
+      "Read(//c/Users/Admin/.m2/**)",
+      "Bash(xargs grep -l \"implements.*Usage\\\\|Usage {\")",
+      "Bash(cd /tmp)",
+      "Bash(jar tf *)",
+      "Bash(\"C:/Program Files/Java/jdk-21/bin/jar\" tf spring-ai-client-chat-1.0.0.jar)",
+      "PowerShell(Get-Command java)",
+      "PowerShell(java -version 2>&1)",
+      "Bash(java -version)",
+      "Bash(\"/c/Program Files/Java/jdk-21_windows-x64_bin/jdk-21.0.8/bin/jar\" tf \"C:/Users/Admin/.m2/repository/org/springframework/ai/spring-ai-client-chat/1.0.0/spring-ai-client-chat-1.0.0.jar\")",
+      "Bash(\"/c/Program Files/Java/jdk-21_windows-x64_bin/jdk-21.0.8/bin/jar\" tf \"C:/Users/Admin/.m2/repository/org/springframework/ai/spring-ai-model/1.0.0/spring-ai-model-1.0.0.jar\")",
+      "Bash(\"/c/Program Files/Java/jdk-21_windows-x64_bin/jdk-21.0.8/bin/jar\" xf \"C:/Users/Admin/.m2/repository/org/springframework/ai/spring-ai-model/1.0.0/spring-ai-model-1.0.0.jar\" \"org/springframework/ai/chat/metadata/Usage.class\")",
+      "Bash(\"/c/Program Files/Java/jdk-21_windows-x64_bin/jdk-21.0.8/bin/javap\" -p org/springframework/ai/chat/metadata/Usage.class)",
+      "Bash(mvn compile *)"
+    ]
+  }
+}

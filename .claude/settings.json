@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"c:\\\\Projects\\\\mcp-project\\\\admin\\\\src\\\\main\\\\java\\\\com\\\\minh\\\\admin\\\\service\\\\\" -Recurse -File | Select-Object FullName, Extension | Sort-Object FullName)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Projects\\\\mcp-project\\\\\" -Directory | Select-Object Name)",
+      "PowerShell(Get-ChildItem -Path \"c:\\\\Projects\\\\mcp-project\" -Force | Select-Object Name, @{Name=\"Type\"; Expression={if \\($_.PSIsContainer\\) {\"Directory\"} else {\"File\"}}} | Format-Table -AutoSize)"
+    ]
+  }
+}

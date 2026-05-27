@@ -1,0 +1,16 @@
+export const QUERY_KEY = {
+  AGENTS: 'agents',
+  AGENT_DETAIL: 'agent-detail',
+  AGENT_TOOLS: 'agent-tools',
+  AGENT_TOOLS_STATUS: 'agent-tools-status',
+  AGENT_KNOWLEDGE: 'agent-knowledge',
+  AGENT_CHUNKS: 'agent-chunks',
+  TOOLS: 'tools',
+  TOOL_DETAIL: 'tool-detail',
+  CONVERSATIONS: 'conversations',
+  CONVERSATION_DETAIL: 'conversation-detail',
+  MESSAGES: 'messages',
+  SETTINGS: 'settings',
+  USAGE_SUMMARY: 'usage-summary',
+  USAGE_FRESHNESS: 'usage-freshness',
+} as const

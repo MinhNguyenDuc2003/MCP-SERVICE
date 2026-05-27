@@ -1,0 +1,200 @@
+app:
+  environment: '${spring.profiles.environment:local}'
+  db:
+    schema: mcp_project
+    port: '${env.db.port:5433}'
+    endpoint: '${env.db.endpoint:localhost}'
+    database: '${env.db.database:postgres}'
+    username: '${env.db.username:postgres}'
+    password: '${env.db.password:minh01672527656}'
+    pool:
+      minimum: '${env.db.pool.minimum:2}'
+      maximum: '${env.db.pool.maximum:10}'
+
+server:
+  port: '${env.port:9001}'
+  servlet:
+    context-path: /mcp
+  compression:
+    enabled: true
+  tomcat:
+    relaxed-query-chars: '|,{,},[,]'
+  max-http-request-header-size: 65536
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: mcp-admin
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 1024MB
+      max-request-size: 2048MB
+      file-size-threshold: 2KB
+  cloud:
+    config:
+      enabled: false
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    jdbc-url: 'jdbc:postgresql://${app.db.endpoint}:${app.db.port}/${app.db.database}'
+    username: '${app.db.username}'
+    password: '${app.db.password}'
+    auto-commit: true
+    minimum-idle: ${app.db.pool.minimum}
+    maximum-pool-size: ${app.db.pool.maximum}
+    max-lifetime: 30000
+    idle-timeout: 10000
+    connection-timeout: 20000
+    initialization-fail-timeout: 30000
+    hikari:
+      connection-timeout: 30000
+      idle-timeout: 30000
+      max-lifetime: 180000
+      minimum-idle: ${app.db.pool.minimum}
+      maximum-pool-size: ${app.db.pool.maximum}
+      auto-commit: false
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        order_inserts: true
+        order_updates: true
+        id:
+          new_generator_mappings: true
+        jdbc:
+          batch_size: 100
+          lob:
+            non_contextual_creation: true
+    show-sql: false
+  flyway:
+    enabled: true
+    connect-retries: 100
+    user: '${app.db.username}'
+    password: '${app.db.password}'
+    schemas: '${app.db.schema}'
+    locations: classpath:postgresql/migration
+    url: 'jdbc:postgresql://${app.db.endpoint}:${app.db.port}/${app.db.database}'
+    baseline-on-migrate: true
+  ai:
+    mcp:
+      client:
+        enabled: true
+        type: SYNC
+
+        sse:
+          connections:
+            local-mcp:
+              url: http://localhost:9003
+              sse-endpoint: /sse
+
+google:
+  api:
+    key: '${GOOGLE_API_KEY:Your Google API key}'
+  search:
+    endpoint: 'https://www.googleapis.com/customsearch/v1'
+    engine:
+      id: '${GOOGLE_SEARCH_ENGINE_ID:Your search engine id}'
+    sort: date
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
+    org.flywaydb: DEBUG
+
+jwt:
+  issuer: "gakki.com"
+  signerKey: "1TjXchw5FloESb63Kc+DFhTARvpWL4jUGCwfGWxuG5SIf/1y/LgJxHnMqaF6A/ij"
+  valid-duration: 36000 # in second
+  refreshable-duration: 360000 # in seconds
+
+# ================================================================
+# STORAGE CONFIGURATION
+# ================================================================
+storage:
+  type: local
+  local:
+    base-path: ./data/storage
+  max-object-size-bytes: 20000000
+
+# ================================================================
+# EMBEDDING WORKER (ASYNC INGESTION ENGINE)
+# ================================================================
+embedding:
+  worker:
+    min-concurrency: 1
+    max-concurrency: 16
+    step-up: 1
+    step-down: 1
+    poll-interval-ms: 500
+  provider: '${EMBEDDING_PROVIDER:openai}'
+  model: '${EMBEDDING_MODEL:text-embedding-3-small}'
+  dimension: '${EMBEDDING_DIMENSION:1536}'
+  vector-store:
+    type: '${EMBEDDING_VECTOR_STORE_TYPE:PGVECTOR}'
+
+# ================================================================
+# VECTOR DATABASE (BACKEND CONNECTION)
+# ================================================================
+vector:
+  db:
+    datasource:
+      url: '${VECTOR_DB_URL:jdbc:postgresql://${app.db.endpoint}:${app.db.port}/${app.db.database}}'
+      username: '${VECTOR_DB_USERNAME:${app.db.username}}'
+      password: '${VECTOR_DB_PASSWORD:${app.db.password}}'
+
+# ================================================================
+# LLM PROVIDER - OPENAI COMPATIBLE API
+# ================================================================
+llm:
+  providers:
+    openai:
+      base-url: '${LLM_PROVIDERS_OPENAI_BASE_URL:https://models.github.ai/inference}'
+      api-key: '${LLM_PROVIDERS_OPENAI_API_KEY:}'
+      embeddings-path: '${LLM_PROVIDERS_OPENAI_EMBEDDINGS_PATH:/embeddings}'
+      completions-path: '${LLM_PROVIDERS_OPENAI_COMPLETIONS_PATH:/v1/chat/completions}'
+
+# ================================================================
+# DOCUMENT CHUNKING PROFILES
+# ================================================================
+chunker:
+  profiles:
+    semantic:
+      chunk-size: 800
+      min-chunk-size-chars: 400
+      min-chunk-length-to-embed: 20
+      max-num-chunks: 3000
+      keep-separator: true
+    sentence:
+      chunk-size: 300
+      min-chunk-size-chars: 150
+      min-chunk-length-to-embed: 5
+      max-num-chunks: 3000
+      keep-separator: true
+    markdown:
+      chunk-size: 600
+      min-chunk-size-chars: 300
+      min-chunk-length-to-embed: 10
+      max-num-chunks: 1000
+      keep-separator: true
+    code:
+      chunk-size: 200
+      min-chunk-size-chars: 100
+      min-chunk-length-to-embed: 5
+      max-num-chunks: 5000
+      keep-separator: true

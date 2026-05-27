@@ -1,0 +1,97 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "confirm": "Confirm",
+    "back": "Back",
+    "loading": "Loading...",
+    "noData": "No data",
+    "success": "Success",
+    "error": "Error",
+    "active": "Active",
+    "inactive": "Inactive",
+    "actions": "Actions",
+    "name": "Name",
+    "description": "Description",
+    "status": "Status",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "username": "Username",
+    "password": "Password",
+    "loginFailed": "Login failed. Please check your credentials."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "agents": "Agents",
+    "tools": "Tools",
+    "conversations": "Conversations",
+    "settings": "Settings",
+    "usage": "Usage"
+  },
+  "agents": {
+    "title": "Agents",
+    "create": "Create Agent",
+    "edit": "Edit Agent",
+    "delete": "Delete Agent",
+    "deleteConfirm": "Are you sure you want to delete this agent?",
+    "provider": "Provider",
+    "model": "Model",
+    "apiKey": "API Key",
+    "baseUrl": "Base URL",
+    "temperature": "Temperature",
+    "maxTokens": "Max Tokens",
+    "tools": "Tools",
+    "knowledge": "Knowledge",
+    "noTools": "No tools assigned",
+    "assignTool": "Assign Tool",
+    "removeTool": "Remove Tool"
+  },
+  "tools": {
+    "title": "Tools",
+    "register": "Register MCP Tool",
+    "delete": "Delete Tool",
+    "deleteConfirm": "Are you sure you want to delete this tool?",
+    "baseUrl": "Base URL",
+    "endpoint": "SSE Endpoint",
+    "transportType": "Transport Type",
+    "authType": "Auth Type",
+    "token": "Token"
+  },
+  "conversations": {
+    "title": "Conversations",
+    "newChat": "New Chat",
+    "typeMessage": "Type a message...",
+    "send": "Send",
+    "selectAgent": "Select Agent",
+    "delete": "Delete",
+    "deleteConfirm": "Are you sure you want to delete this conversation?"
+  },
+  "knowledge": {
+    "title": "Knowledge",
+    "importFile": "Import File",
+    "importUrl": "Import URL",
+    "importInline": "Import Text",
+    "url": "URL",
+    "content": "Content",
+    "delete": "Delete",
+    "deleteConfirm": "Are you sure you want to delete this knowledge source?"
+  },
+  "settings": {
+    "title": "System Settings"
+  },
+  "usage": {
+    "title": "Token Usage",
+    "summary": "Summary",
+    "promptTokens": "Prompt Tokens",
+    "completionTokens": "Completion Tokens",
+    "totalTokens": "Total Tokens"
+  }
+}
